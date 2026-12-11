@@ -22,3 +22,13 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Compile XKB layout
         run: bash scripts/validate-xkb.sh
+
+  windows-layout-contract:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate shared layout contract on Windows
+        run: python -m unittest discover -s tests -v
