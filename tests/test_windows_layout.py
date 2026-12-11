@@ -70,7 +70,7 @@ class WindowsLayoutTests(unittest.TestCase):
             "26": ("00fb", "00db"),  # L
             "2c": ("00ab", "003c"),  # Z
             "2d": ("00bb", "003e"),  # X
-            "30": ("00a8@", "00a8"),  # B
+            "30": ("0022@", "00a8"),  # B
             "31": ("00f1", "00d1"),  # N
         }
         for scan_code, levels in expected.items():
@@ -174,7 +174,7 @@ class WindowsLayoutTests(unittest.TestCase):
             "LAYOUT",
             "DEADKEY 005e",
             "DEADKEY 0060",
-            "DEADKEY 00a8",
+            "DEADKEY 0022",
             "KEYNAME",
             "KEYNAME_EXT",
             "KEYNAME_DEAD",
@@ -204,7 +204,7 @@ class WindowsLayoutTests(unittest.TestCase):
                 "0075": "00fb", "0055": "00db",
                 "0020": "005e",
             },
-            "00a8": {
+            "0022": {
                 "0061": "00e4", "0041": "00c4",
                 "0065": "00eb", "0045": "00cb",
                 "0069": "00ef", "0049": "00cf",
@@ -235,7 +235,7 @@ class WindowsLayoutTests(unittest.TestCase):
         self.assertEqual(codes, sorted(codes, key=lambda value: int(value, 16)))
 
     def test_dead_key_tables_are_present(self):
-        for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 00a8"):
+        for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 0022"):
             with self.subTest(dead_key=dead_key):
                 self.assertIn(dead_key, KLC)
 
