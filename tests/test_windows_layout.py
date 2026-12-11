@@ -231,6 +231,10 @@ class WindowsLayoutTests(unittest.TestCase):
 
         self.assertEqual(actual, expected)
 
+    def test_dead_key_tables_are_sorted_by_character_code(self):
+        codes = re.findall(r"^DEADKEY ([0-9a-fA-F]{4})$", KLC, re.MULTILINE)
+        self.assertEqual(codes, sorted(codes, key=lambda value: int(value, 16)))
+
     def test_dead_key_tables_are_present(self):
         for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 00a8"):
             with self.subTest(dead_key=dead_key):
