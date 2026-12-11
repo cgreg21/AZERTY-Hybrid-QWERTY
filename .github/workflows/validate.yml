@@ -46,3 +46,13 @@ jobs:
             $errors | ForEach-Object { Write-Error $_ }
             exit 1
           }
+      - name: Upload Windows test kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: azerty-hybrid-windows-test-kit
+          path: |
+            windows/azerty_hybrid.klc
+            windows/test-layout.ps1
+            windows/README.md
+          if-no-files-found: error
+          retention-days: 14
