@@ -1,0 +1,2 @@
+# MSKLC expects Windows-style line endings for source files.
+windows/*.klc text eol=crlf
