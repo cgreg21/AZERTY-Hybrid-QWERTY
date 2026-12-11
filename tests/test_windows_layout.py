@@ -134,8 +134,8 @@ class WindowsLayoutTests(unittest.TestCase):
         self.assertTrue(scan_codes)
 
     def test_every_dead_key_marker_has_a_composition_table(self):
-        defined = set(re.findall(r"^DEADKEY\\s+([0-9a-fA-F]{4})$", KLC, re.MULTILINE))
-        used = set(re.findall(r"\\b([0-9a-fA-F]{4})@", KLC.split("DEADKEY", 1)[0]))
+        defined = set(re.findall(r"^DEADKEY\s+([0-9a-fA-F]{4})$", KLC, re.MULTILINE))
+        used = set(re.findall(r"\b([0-9a-fA-F]{4})@", KLC.split("DEADKEY", 1)[0]))
         self.assertEqual(used, defined)
 
     def test_dead_key_tables_are_present(self):
