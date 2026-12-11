@@ -31,7 +31,7 @@ On a Windows machine with MSKLC 1.4 installed, run this from PowerShell:
 .\build-layout.ps1
 ```
 
-The script converts the repository's UTF-8 source to a temporary UTF-16LE file, invokes MSKLC's `kbdutool.exe` with Unicode and extended-warning options, and copies the resulting x86 DLL to `build/windows/x86/azerty_hybrid.dll`. The source file in the repository is not rewritten.
+The script converts the repository's UTF-8 source to a temporary UTF-16LE file, invokes MSKLC's `kbdutool.exe` explicitly for x86 with Unicode and extended-warning options, and copies the specifically named `azerty_hybrid.dll` to `build/windows/x86/azerty_hybrid.dll`. The source file in the repository is not rewritten.
 
 This is an experimental local build step. It has not yet been executed against a real MSKLC installation in CI. It produces only an x86 DLL: it does not create an x64 DLL, MSI, or `setup.exe`. Do not install or distribute the DLL until it has been tested on a disposable Windows environment.
 
