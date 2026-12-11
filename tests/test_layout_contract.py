@@ -27,6 +27,24 @@ class LayoutContractTests(unittest.TestCase):
             with self.subTest(key=key):
                 self.assert_key_mapping(key, mapping)
 
+
+    def test_number_row_altgr_matches_windows(self):
+        expected = {
+            "AE01": "[ 1, ampersand ]",
+            "AE02": "[ 2, eacute, twosuperior, Eacute ]",
+            "AE03": "[ 3, quotedbl, threesuperior ]",
+            "AE04": "[ 4, apostrophe, section ]",
+            "AE05": "[ 5, parenleft, braceleft ]",
+            "AE06": "[ 6, minus, bar ]",
+            "AE07": "[ 7, egrave, grave, Egrave ]",
+            "AE08": "[ 8, underscore, backslash ]",
+            "AE09": "[ 9, ccedilla, asciicircum, Ccedilla ]",
+            "AE10": "[ 0, agrave, at, Agrave ]",
+        }
+        for key, mapping in expected.items():
+            with self.subTest(key=key):
+                self.assert_key_mapping(key, mapping)
+
     def test_qwerty_and_altgr_are_enabled(self):
         self.assertIn('include "us(basic)"', SYMBOLS)
         self.assertIn('include "level3(ralt_switch)"', SYMBOLS)
