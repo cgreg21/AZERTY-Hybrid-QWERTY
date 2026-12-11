@@ -21,6 +21,23 @@ Use standard US QWERTY output by physical key position. The physical **M** key i
 | 9 | 9 | ç |
 | 0 | 0 | à |
 
+## Number-row AltGr
+
+The number-row AltGr levels are also part of the shared contract. A dash means no character is assigned.
+
+| Physical key | AltGr | Shift+AltGr |
+|---|---|---|
+| 1 | — | — |
+| 2 | ² | É |
+| 3 | ³ | — |
+| 4 | § | — |
+| 5 | { | — |
+| 6 | \| | — |
+| 7 | ` | È |
+| 8 | \\ | — |
+| 9 | ^ | Ç |
+| 0 | @ | À |
+
 ## AltGr layer
 
 Right Alt activates AltGr.
