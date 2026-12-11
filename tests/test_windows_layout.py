@@ -152,7 +152,11 @@ class WindowsLayoutTests(unittest.TestCase):
             pairs = []
             for entry in lines[index + 1:]:
                 stripped = entry.strip()
-                if not stripped or stripped.startswith("KEYNAME"):
+                if not stripped:
+                    if pairs:
+                        break
+                    continue
+                if stripped.startswith("KEYNAME"):
                     break
                 fields = stripped.split()
                 self.assertEqual(len(fields), 2, stripped)
@@ -221,7 +225,11 @@ class WindowsLayoutTests(unittest.TestCase):
                 continue
             pairs = {}
             for entry in lines[index + 1:]:
-                if not entry.strip() or entry.startswith("KEYNAME"):
+                if not entry.strip():
+                    if pairs:
+                        break
+                    continue
+                if entry.startswith("KEYNAME"):
                     break
                 fields = entry.split()
                 self.assertEqual(len(fields), 2, entry)
