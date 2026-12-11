@@ -12,6 +12,26 @@ Download: [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-u
 4. Select **Project → Build DLL and Setup Package**.
 5. Keep the generated setup package for local testing; do not distribute it until installation and removal have been verified.
 
+### Optional command-line source check
+
+MSKLC also installs `kbdutool.exe`. A command-line invocation documented in Microsoft Q&A can be used to process the source file and expose parser/tool errors. Run this from the repository's `windows` directory in PowerShell:
+
+```powershell
+$tool = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Keyboard Layout Creator 1.4\bin\i386\kbdutool.exe'
+if (-not (Test-Path $tool)) {
+    $tool = Join-Path $env:ProgramFiles 'Microsoft Keyboard Layout Creator 1.4\bin\i386\kbdutool.exe'
+}
+if (-not (Test-Path $tool)) {
+    throw 'kbdutool.exe was not found. Check the MSKLC installation path.'
+}
+& $tool -u -s .\azerty_hybrid.klc
+if ($LASTEXITCODE -ne 0) {
+    throw "kbdutool failed with exit code $LASTEXITCODE"
+}
+```
+
+This is an optional diagnostic step, not a complete DLL/package build and not a substitute for opening the file in MSKLC and using **Project → Build DLL and Setup Package**. The command-line switches are documented by a Microsoft Q&A answer, not by the MSKLC download page.
+
 ## Implemented behavior
 
 - US QWERTY alphabetic mapping by physical scan-code position.
@@ -26,6 +46,7 @@ Download: [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-u
 The source is checked by automated Python contract tests on both Ubuntu and Windows GitHub runners. These checks validate the shared mapping and KLC structure; they do not compile the file with MSKLC. Native MSKLC compilation and runtime behavior have not yet been verified.
 
 - [ ] Open the source in MSKLC without warnings.
+- [ ] Run the optional command-line source check.
 - [ ] Build the DLL and setup package.
 - [ ] Install on a clean Windows 10 test account.
 - [ ] Separately check Windows 11 compatibility if that platform is a target.
