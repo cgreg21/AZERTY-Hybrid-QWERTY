@@ -59,7 +59,7 @@ LAYOUT
 2d     X           1     0078    0058    -1   00bb    003e
 2e     C           1     0063    0043    -1   00e7    00c7
 2f     V           1     0076    0056    -1   -1      -1
-30     B           1     0062    0042    -1   00a8@   00a8
+30     B           1     0062    0042    -1   0022@   00a8
 31     N           1     006e    004e    -1   00f1    00d1
 32     M           1     006d    004d    -1   -1      -1
 33     OEM_COMMA  0     002c    003c    -1   -1      -1
@@ -94,7 +94,7 @@ DEADKEY 0060
 0055 00d9
 0020 0060
 
-DEADKEY 00a8
+DEADKEY 0022
 0061 00e4
 0041 00c4
 0065 00eb
@@ -144,7 +144,7 @@ KEYNAME_EXT
 KEYNAME_DEAD
 0060 "GRAVE ACCENT"
 005e "CIRCUMFLEX ACCENT"
-00a8 "DIAERESIS"
+0022 "DIAERESIS"
 
 DESCRIPTIONS
 040c AZERTY Hybrid QWERTY
