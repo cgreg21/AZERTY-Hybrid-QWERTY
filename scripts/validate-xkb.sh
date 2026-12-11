@@ -14,7 +14,7 @@ setxkbmap \
   -layout azerty_hybrid \
   -print > "$TEMP_DIR/keymap.xkb"
 
-xkbcomp -w 10 -xkb "$TEMP_DIR/keymap.xkb" "$TEMP_DIR/compiled.xkb"
+xkbcomp -I"$TEMP_DIR" -I"$XKB_BASE" -w 10 -xkb "$TEMP_DIR/keymap.xkb" "$TEMP_DIR/compiled.xkb"
 test -s "$TEMP_DIR/compiled.xkb"
 
 echo "XKB layout compiled successfully."
