@@ -11,7 +11,7 @@ The layout can be tested in MSKLC's built-in preview before changing the active 
 From PowerShell in the repository:
 
 ```powershell
-.\test-layout.ps1
+.\windows\test-layout.ps1
 ```
 
 In MSKLC:
@@ -28,7 +28,7 @@ Use the acceptance checklist below to record the results. The preview is a test 
 On a Windows machine with MSKLC 1.4 installed, run this from PowerShell:
 
 ```powershell
-.\build-layout.ps1
+.\windows\build-layout.ps1
 ```
 
 The script converts the repository's UTF-8 source to a temporary UTF-16LE file, invokes MSKLC's `kbdutool.exe` explicitly for x86 with Unicode and extended-warning options, and copies the specifically named `azerty_hybrid.dll` to `build/windows/x86/azerty_hybrid.dll`. The source file in the repository is not rewritten.
@@ -48,14 +48,14 @@ This is an experimental local build step. It has not yet been executed against a
 MSKLC also installs `kbdutool.exe`. A command-line invocation documented in Microsoft Q&A can be used to process the source file and expose parser/tool errors. Run this from the repository's `windows` directory in PowerShell:
 
 ```powershell
-$tool = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Keyboard Layout Creator 1.4\bin\i386\kbdutool.exe'
+$tool = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Microsoft Keyboard Layout Creator 1.4\bin\i386\kbdutool.exe'
 if (-not (Test-Path $tool)) {
     $tool = Join-Path $env:ProgramFiles 'Microsoft Keyboard Layout Creator 1.4\bin\i386\kbdutool.exe'
 }
 if (-not (Test-Path $tool)) {
     throw 'kbdutool.exe was not found. Check the MSKLC installation path.'
 }
-& $tool -u -s .\azerty_hybrid.klc
+& $tool -u -s .\windows\azerty_hybrid.klc
 if ($LASTEXITCODE -ne 0) {
     throw "kbdutool failed with exit code $LASTEXITCODE"
 }
