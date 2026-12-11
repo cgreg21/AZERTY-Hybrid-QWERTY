@@ -158,6 +158,28 @@ class WindowsLayoutTests(unittest.TestCase):
             self.assertTrue(pairs, line)
             self.assertEqual(len(pairs), len(set(pairs)), line)
 
+    def test_locale_and_required_sections_match_french_windows_layout(self):
+        self.assertIn('KBD Layout01 "AZERTY Hybrid QWERTY"', KLC)
+        self.assertIn('LOCALENAME "fr-FR"', KLC)
+        self.assertIn('LOCALEID "0000040c"', KLC)
+        self.assertIn('VERSION 1.0', KLC)
+
+        required_sections = (
+            "SHIFTSTATE",
+            "LAYOUT",
+            "DEADKEY 0060",
+            "DEADKEY 005e",
+            "DEADKEY 00a8",
+            "KEYNAME",
+            "KEYNAME_EXT",
+            "KEYNAME_DEAD",
+            "DESCRIPTIONS",
+            "LANGUAGENAMES",
+            "ENDKBD",
+        )
+        positions = [KLC.index(section) for section in required_sections]
+        self.assertEqual(positions, sorted(positions))
+
     def test_dead_key_tables_are_present(self):
         for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 00a8"):
             with self.subTest(dead_key=dead_key):
