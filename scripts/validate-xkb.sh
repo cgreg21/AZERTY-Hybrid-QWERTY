@@ -8,11 +8,17 @@ trap 'rm -rf "$TEMP_DIR"' EXIT
 
 install -D -m 0644 "$ROOT/linux/azerty_hybrid" "$TEMP_DIR/symbols/azerty_hybrid"
 
-setxkbmap \
-  -I"$TEMP_DIR" \
-  -I"$XKB_BASE" \
-  -layout azerty_hybrid \
-  -print > "$TEMP_DIR/keymap.xkb"
+cat > "$TEMP_DIR/keymap.xkb" <<'XKB'
+xkb_keymap {
+    xkb_keycodes { include "evdev+aliases(qwerty)" };
+    xkb_types { include "complete" };
+    xkb_compatibility { include "complete" };
+    xkb_symbols {
+        include "pc+us(basic)+level3(ralt_switch)+azerty_hybrid(basic)"
+    };
+    xkb_geometry { include "pc(pc105)" };
+};
+XKB
 
 xkbcomp -I"$TEMP_DIR" -I"$XKB_BASE" -w 10 -xkb "$TEMP_DIR/keymap.xkb" "$TEMP_DIR/compiled.xkb"
 test -s "$TEMP_DIR/compiled.xkb"
