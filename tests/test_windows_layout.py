@@ -138,6 +138,26 @@ class WindowsLayoutTests(unittest.TestCase):
         used = set(re.findall(r"\b([0-9a-fA-F]{4})@", KLC.split("DEADKEY", 1)[0]))
         self.assertEqual(used, defined)
 
+    def test_dead_key_composition_rows_are_valid(self):
+        lines = KLC.splitlines()
+        for index, line in enumerate(lines):
+            if not line.startswith("DEADKEY "):
+                continue
+
+            pairs = []
+            for entry in lines[index + 1:]:
+                stripped = entry.strip()
+                if not stripped:
+                    break
+                fields = stripped.split()
+                self.assertEqual(len(fields), 2, stripped)
+                for value in fields:
+                    self.assertRegex(value, r"^[0-9a-fA-F]{4}$")
+                pairs.append(fields[0])
+
+            self.assertTrue(pairs, line)
+            self.assertEqual(len(pairs), len(set(pairs)), line)
+
     def test_dead_key_tables_are_present(self):
         for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 00a8"):
             with self.subTest(dead_key=dead_key):
