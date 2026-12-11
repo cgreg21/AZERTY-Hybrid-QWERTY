@@ -172,9 +172,9 @@ class WindowsLayoutTests(unittest.TestCase):
         required_sections = (
             "SHIFTSTATE",
             "LAYOUT",
-            "DEADKEY 00a8",
             "DEADKEY 005e",
             "DEADKEY 0060",
+            "DEADKEY 00a8",
             "KEYNAME",
             "KEYNAME_EXT",
             "KEYNAME_DEAD",
