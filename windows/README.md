@@ -1,24 +1,35 @@
 # Windows
 
-The Windows implementation will be a native keyboard layout generated with Microsoft Keyboard Layout Creator (MSKLC).
+The native Windows keyboard source is `azerty_hybrid.klc`, designed for Microsoft Keyboard Layout Creator (MSKLC).
 
-## Required behavior
+## Build with MSKLC
 
-- US QWERTY alphabetic mapping by physical key position.
+1. Install and launch Microsoft Keyboard Layout Creator 1.4.
+2. Open `azerty_hybrid.klc`.
+3. Check the key assignments and dead-key tables in the visual editor.
+4. Select **Project → Build DLL and Setup Package**.
+5. Keep the generated setup package for local testing; do not distribute it until installation and removal have been verified.
+
+## Implemented behavior
+
+- US QWERTY alphabetic mapping by physical scan-code position.
+- M is immediately to the right of N.
 - Base number row: `1 2 3 4 5 6 7 8 9 0`.
 - Shift number row: `& é " ' ( - è _ ç à`.
-- AltGr must mirror the French character assignments documented in `docs/KEYMAP.md` and the Linux XKB source.
-- M must output at the physical key immediately to the right of N.
+- AltGr and Shift+AltGr match the approved shared table in `../docs/KEYMAP.md`.
+- AltGr+G, AltGr+H and AltGr+B provide grave, circumflex and diaeresis dead keys.
 
-## Build status
+## Validation status
 
-The native MSKLC source and installer are not yet included. No placeholder installer is shipped. The Windows source will be added only after the shared AltGr map is frozen, so that both platforms stay identical.
+The source is checked by automated Python contract tests. MSKLC compilation and runtime behavior have not yet been verified on Windows.
 
-## Validation checklist
-
-- [ ] Create and build the native layout with MSKLC.
+- [ ] Open the source in MSKLC without warnings.
+- [ ] Build the DLL and setup package.
 - [ ] Install on a clean Windows 10/11 test account.
 - [ ] Verify every alphabetic key.
 - [ ] Verify all ten number-row keys with and without Shift.
-- [ ] Verify AltGr and Shift+AltGr.
+- [ ] Verify all AltGr and Shift+AltGr assignments.
+- [ ] Verify dead-key composition.
 - [ ] Verify layout switching and uninstall.
+
+Do not treat the Windows implementation as release-ready until every item above has been tested on Windows.
