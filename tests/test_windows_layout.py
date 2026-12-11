@@ -29,6 +29,11 @@ class WindowsLayoutTests(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = layout_rows()
 
+    def test_klc_uses_windows_line_endings(self):
+        raw = (ROOT / "windows" / "azerty_hybrid.klc").read_bytes()
+        self.assertIn(b"\r\n", raw)
+        self.assertNotIn(b"\n", raw.replace(b"\r\n", b""))
+
     def test_number_row_matches_shared_contract(self):
         expected = {
             "02": ["1", "0", "0031", "0026", "-1", "-1", "-1"],
