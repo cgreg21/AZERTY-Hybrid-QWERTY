@@ -4,6 +4,7 @@
 
 - Windows 10 or later. Windows 11 runtime compatibility still needs verification.
 - Microsoft Keyboard Layout Creator 1.4.
+- Visual Studio 2022 Build Tools with the C++ x86/x64 tools.
 - Inno Setup 6.
 
 ## Build
