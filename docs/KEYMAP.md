@@ -4,36 +4,38 @@ This document is the platform-independent source of truth.
 
 ## Alphabetic layout
 
-Use the standard US QWERTY arrangement by physical key position. In particular, **M is immediately to the right of N** on the bottom letter row.
-
-The physical keycaps can be rearranged to match the desired legends; software mapping is determined by the keyboard's physical scan positions, not by the printed legends.
+Use standard US QWERTY output by physical key position. The physical **M** key is immediately to the right of **N** on the bottom letter row. The alphabetic mapping is independent of the keycap legends.
 
 ## Number row
 
-| Key position | Base | Shift |
-|---|---|---|
-| AE01 | 1 | & |
-| AE02 | 2 | é |
-| AE03 | 3 | " |
-| AE04 | 4 | ' |
-| AE05 | 5 | ( |
-| AE06 | 6 | - |
-| AE07 | 7 | è |
-| AE08 | 8 | _ |
-| AE09 | 9 | ç |
-| AE10 | 0 | à |
+| Physical key | No modifier | Shift |
+|---|---:|---:|
+| 1 | 1 | & |
+| 2 | 2 | é |
+| 3 | 3 | " |
+| 4 | 4 | ' |
+| 5 | 5 | ( |
+| 6 | 6 | - |
+| 7 | 7 | è |
+| 8 | 8 | _ |
+| 9 | 9 | ç |
+| 0 | 0 | à |
 
 ## Modifiers
 
 - Base layer: QWERTY letters and direct digits.
 - Shift: uppercase letters and the number-row symbols above.
-- AltGr: secondary characters; exact assignments still need to be agreed and tested.
-- Shift+AltGr: optional tertiary characters, only where useful.
+- AltGr: secondary characters. The Linux draft assigns common French characters to mnemonic letter positions; Windows must mirror these assignments.
+- Shift+AltGr: uppercase variants where available.
+
+## Physical keycap changes
+
+For a conventional French AZERTY ISO keyboard, rearrange only the letter keycaps needed to display the QWERTY arrangement, including moving **M** to the key immediately right of **N**. Keycap legends do not determine scan codes; the software layout is selected independently.
 
 ## Acceptance criteria
 
 1. Windows and Linux produce the same output for each physical key and modifier combination.
 2. Number row matches the table exactly.
-3. M is in the QWERTY position immediately right of N.
-4. French accents remain available without breaking common programming symbols.
+3. M outputs m at the physical position immediately right of N.
+4. French accents remain available through AltGr.
 5. Platform-specific installers and removal instructions are tested before release.
