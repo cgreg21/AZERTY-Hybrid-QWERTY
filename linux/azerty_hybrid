@@ -1,18 +1,40 @@
 // AZERTY Hybrid QWERTY
-// QWERTY alphabet inherited from the standard US layout.
-// French AZERTY number-row symbols are retained on Shift, with digits on base.
+// Base alphabet: standard US QWERTY by physical key position.
+// Number row: direct digits, French AZERTY symbols on Shift.
+// AltGr: French accented characters on mnemonic letter positions.
 default partial alphanumeric_keys
 xkb_symbols "basic" {
     include "us(basic)"
 
     key <AE01> { [ 1, ampersand ] };
-    key <AE02> { [ 2, eacute ] };
-    key <AE03> { [ 3, quotedbl ] };
-    key <AE04> { [ 4, apostrophe ] };
-    key <AE05> { [ 5, parenleft ] };
-    key <AE06> { [ 6, minus ] };
-    key <AE07> { [ 7, egrave ] };
-    key <AE08> { [ 8, underscore ] };
-    key <AE09> { [ 9, ccedilla ] };
-    key <AE10> { [ 0, agrave ] };
+    key <AE02> { [ 2, eacute, twosuperior, Eacute ] };
+    key <AE03> { [ 3, quotedbl, threesuperior ] };
+    key <AE04> { [ 4, apostrophe, section ] };
+    key <AE05> { [ 5, parenleft, braceleft ] };
+    key <AE06> { [ 6, minus, bar ] };
+    key <AE07> { [ 7, egrave, grave, Egrave ] };
+    key <AE08> { [ 8, underscore, backslash ] };
+    key <AE09> { [ 9, ccedilla, asciicircum, Ccedilla ] };
+    key <AE10> { [ 0, agrave, at, Agrave ] };
+
+    key <AC01> { [ a, A, agrave, Agrave ] };
+    key <AD03> { [ e, E, eacute, Eacute ] };
+    key <AB03> { [ c, C, ccedilla, Ccedilla ] };
+    key <AD07> { [ u, U, ugrave, Ugrave ] };
+    key <AD08> { [ i, I, icircumflex, Icircumflex ] };
+    key <AD09> { [ o, O, oe, OE ] };
+    key <AD10> { [ p, P, paragraph, section ] };
+    key <AD04> { [ r, R, registered, trademark ] };
+    key <AC02> { [ s, S, ssharp, section ] };
+    key <AC04> { [ f, F, ae, AE ] };
+    key <AC05> { [ g, G, dead_grave, grave ] };
+    key <AC06> { [ h, H, dead_circumflex, asciicircum ] };
+    key <AC07> { [ j, J, ecircumflex, Ecircumflex ] };
+    key <AC08> { [ k, K, acircumflex, Acircumflex ] };
+    key <AC09> { [ l, L, ucircumflex, Ucircumflex ] };
+    key <AB01> { [ z, Z, guillemotleft, less ] };
+    key <AB02> { [ x, X, guillemotright, greater ] };
+    key <AB04> { [ v, V, y, Y ] };
+    key <AB05> { [ b, B, dead_diaeresis, diaeresis ] };
+    key <AB06> { [ n, N, ntilde, Ntilde ] };
 };
