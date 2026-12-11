@@ -1,24 +1,26 @@
 # Linux (XKB)
 
-The symbols file is `azerty_hybrid` and defines the shared number-row behavior while inheriting the standard US QWERTY alphabet.
+The `azerty_hybrid` symbols file inherits the US QWERTY alphabet and overrides the number row and AltGr layer.
 
-## Install for a local test
+## Number row
 
-1. Copy `azerty_hybrid` to `/usr/share/X11/xkb/symbols/`.
-2. Make a backup of the file before replacing or updating it.
-3. Test the symbols with an XKB-aware session. On X11, the layout can be selected with:
+- No modifier: `1 2 3 4 5 6 7 8 9 0`
+- Shift: `& é " ' ( - è _ ç à`
+
+## AltGr draft
+
+The current XKB draft exposes common French characters through mnemonic positions, including AltGr+A (à), AltGr+E (é), AltGr+C (ç) and AltGr+U (ù). Other assignments are documented in the symbols file and remain subject to cross-platform verification.
+
+## Install for a local X11 test
+
+1. Back up the system symbols directory if needed.
+2. Copy `azerty_hybrid` to `/usr/share/X11/xkb/symbols/`.
+3. Select the layout for a temporary X11 session:
 
    ```sh
    setxkbmap -layout azerty_hybrid
    ```
 
-4. Verify the number row and all alphabetic keys before making the layout permanent.
+4. Verify the number row, alphabet and AltGr mappings before making it permanent.
 
-For GNOME/KDE integration, a rules entry may also be required so the layout appears in the graphical input-source selector. Wayland session behavior must be checked separately.
-
-## Current limitations
-
-- The initial symbols file provides the QWERTY alphabet and requested number row.
-- AltGr layers and French dead-key behavior are not finalized yet.
-- Installation and selection through graphical settings are not yet automated.
-- Do not treat this initial file as a fully validated distribution package.
+GNOME/KDE graphical selection may require an XKB rules entry. Wayland behavior and graphical integration have not yet been validated. Do not treat this draft as a release-ready package.
