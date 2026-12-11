@@ -237,5 +237,13 @@ class WindowsLayoutTests(unittest.TestCase):
                 self.assertIn(dead_key, KLC)
 
 
+    def test_windows_build_script_targets_the_expected_x86_dll(self):
+        script = (ROOT / "windows" / "build-layout.ps1").read_text(encoding="utf-8")
+        self.assertIn("& $tool -w -u -x $tempLayout", script)
+        self.assertIn("$dll = Join-Path $tempDirectory 'azerty_hybrid.dll'", script)
+        self.assertIn("Test-Path -LiteralPath $dll -PathType Leaf", script)
+        self.assertNotIn("Select-Object -First 1", script)
+
+
 if __name__ == "__main__":
     unittest.main()
