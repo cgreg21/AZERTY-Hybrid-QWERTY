@@ -4,6 +4,25 @@ The native Windows keyboard source is `azerty_hybrid.klc`, designed for Microsof
 
 Download: [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134). Microsoft lists Windows 10 among supported systems; Windows 11 is not listed, so compatibility there remains unverified.
 
+## Test on Windows without installing
+
+The layout can be tested in MSKLC's built-in preview before changing the active Windows keyboard layout. This does not require administrator rights.
+
+From PowerShell in the repository:
+
+```powershell
+.\test-layout.ps1
+```
+
+In MSKLC:
+
+1. Select **File → Load Source File** and open `azerty_hybrid.klc` from this directory.
+2. Select **Project → Test Keyboard Layout...**.
+3. Test the base, Shift, AltGr (Right Alt), and Shift+AltGr states in the preview.
+4. Check the three dead keys: AltGr+G, AltGr+H, and AltGr+B, including their vowel compositions.
+
+Use the acceptance checklist below to record the results. The preview is a test of the layout mapping; it does not install or activate the layout system-wide.
+
 ## Build with MSKLC
 
 1. Install and launch Microsoft Keyboard Layout Creator 1.4.
@@ -40,6 +59,16 @@ This is an optional diagnostic step, not a complete DLL/package build and not a 
 - Shift number row: `& é " ' ( - è _ ç à`.
 - AltGr and Shift+AltGr match the approved shared table in `../docs/KEYMAP.md`.
 - AltGr+G, AltGr+H and AltGr+B provide grave, circumflex and diaeresis dead keys.
+
+## Windows test checklist
+
+- [ ] Base QWERTY rows, including M immediately right of N.
+- [ ] Number row without modifiers: `1 2 3 4 5 6 7 8 9 0`.
+- [ ] Number row with Shift: `& é " ' ( - è _ ç à`.
+- [ ] All 19 letter-key AltGr assignments.
+- [ ] All Shift+AltGr assignments.
+- [ ] Grave, circumflex, and diaeresis compositions and spacing accents.
+- [ ] Verify the same output in a text editor after building and installing the package.
 
 ## Validation status
 
