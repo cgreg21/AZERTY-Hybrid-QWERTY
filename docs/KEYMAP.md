@@ -1,6 +1,6 @@
 # Shared keymap and acceptance criteria
 
-This document is the platform-independent source of truth.
+This document is the platform-independent source of truth. The AltGr assignments below are approved for both Windows and Linux.
 
 ## Alphabetic layout
 
@@ -21,9 +21,9 @@ Use standard US QWERTY output by physical key position. The physical **M** key i
 | 9 | 9 | ç |
 | 0 | 0 | à |
 
-## AltGr layer (Linux draft)
+## AltGr layer
 
-Right Alt activates AltGr. Current proposed assignments:
+Right Alt activates AltGr.
 
 | Physical key | AltGr | Shift+AltGr |
 |---|---|---|
@@ -47,7 +47,12 @@ Right Alt activates AltGr. Current proposed assignments:
 | B | dead diaeresis | diaeresis |
 | N | ñ | Ñ |
 
-This is a draft, not a finalized cross-platform standard. Less common assignments (ß, ñ, ®, ™, §, æ, œ and guillemets) remain open to review. Windows must match this table exactly unless the shared specification is deliberately revised first.
+Dead-key behavior:
+
+- AltGr+G is a dead grave accent; it composes with vowels (for example, ` + a = à).
+- AltGr+H is a dead circumflex; it composes with vowels (for example, ^ + e = ê).
+- AltGr+B is a dead diaeresis; it composes with supported vowels and y (for example, ¨ + u = ü).
+- Shift+AltGr on these keys emits the corresponding spacing accent.
 
 ## Modifiers
 
@@ -65,5 +70,5 @@ For a conventional French AZERTY ISO keyboard, rearrange the letter keycaps to d
 1. Windows and Linux produce the same output for each physical key and modifier combination.
 2. Number row matches the table exactly.
 3. M outputs m at the physical position immediately right of N.
-4. French accents remain available through AltGr.
+4. French accents remain available through AltGr and the documented dead keys.
 5. Platform-specific installers and removal instructions are tested before release.
