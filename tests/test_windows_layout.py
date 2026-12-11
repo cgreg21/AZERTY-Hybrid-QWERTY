@@ -73,6 +73,21 @@ class WindowsLayoutTests(unittest.TestCase):
                 row = self.rows[scan_code]
                 self.assertEqual((row[5], row[6]), levels)
 
+
+    def test_alphabetic_rows_are_qwerty_by_physical_position(self):
+        expected = {
+            "10": "QWERTYUIOP",
+            "1e": "ASDFGHJKL",
+            "2c": "ZXCVBNM",
+        }
+        for first_scan, letters in expected.items():
+            start = int(first_scan, 16)
+            for offset, letter in enumerate(letters):
+                scan_code = f"{start + offset:02x}"
+                with self.subTest(scan_code=scan_code, letter=letter):
+                    row = self.rows[scan_code]
+                    self.assertEqual(row[:4], [letter, "1", letter.lower(), letter])
+
     def test_bottom_row_places_m_immediately_after_n(self):
         self.assertEqual(self.rows["31"][:3], ["N", "1", "006e"])
         self.assertEqual(self.rows["32"][:3], ["M", "1", "006d"])
