@@ -21,7 +21,7 @@ The native Windows keyboard source is `azerty_hybrid.klc`, designed for Microsof
 
 ## Validation status
 
-The source is checked by automated Python contract tests. MSKLC compilation and runtime behavior have not yet been verified on Windows.
+The source is checked by automated Python contract tests on both Ubuntu and Windows GitHub runners. These checks validate the shared mapping and KLC structure; they do not compile the file with MSKLC. Native MSKLC compilation and runtime behavior have not yet been verified.
 
 - [ ] Open the source in MSKLC without warnings.
 - [ ] Build the DLL and setup package.
