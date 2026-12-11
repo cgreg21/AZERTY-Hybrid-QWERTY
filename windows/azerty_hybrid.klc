@@ -45,8 +45,8 @@ LAYOUT
 1f     S           1     0073    0053    -1   00df    00a7
 20     D           1     0064    0044    -1   -1      -1
 21     F           1     0066    0046    -1   00e6    00c6
-22     G           1     0067    0047    -1   0060@   0060
-23     H           1     0068    0048    -1   005e@   005e
+22     G           1     0067    0047    -1   00a6@   0060
+23     H           1     0068    0048    -1   00a5@   005e
 24     J           1     006a    004a    -1   00ea    00ca
 25     K           1     006b    004b    -1   00e2    00c2
 26     L           1     006c    004c    -1   00fb    00db
@@ -83,7 +83,7 @@ DEADKEY 00a4
 0059 0178
 
 
-DEADKEY 005e
+DEADKEY 00a5
 0061 00e2
 0041 00c2
 0065 00ea
@@ -96,7 +96,7 @@ DEADKEY 005e
 0055 00db
 0020 005e
 
-DEADKEY 0060
+DEADKEY 00a6
 0061 00e0
 0041 00c0
 0065 00e8
@@ -142,8 +142,8 @@ KEYNAME_EXT
 5d Application
 
 KEYNAME_DEAD
-0060 "GRAVE ACCENT"
-005e "CIRCUMFLEX ACCENT"
+00a6 "GRAVE ACCENT"
+00a5 "CIRCUMFLEX ACCENT"
 00a4 "DIAERESIS"
 
 DESCRIPTIONS

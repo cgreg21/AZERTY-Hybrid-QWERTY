@@ -63,8 +63,8 @@ class WindowsLayoutTests(unittest.TestCase):
             "13": ("00ae", "2122"),  # R
             "1f": ("00df", "00a7"),  # S
             "21": ("00e6", "00c6"),  # F
-            "22": ("0060@", "0060"),  # G
-            "23": ("005e@", "005e"),  # H
+            "22": ("00a6@", "0060"),  # G
+            "23": ("00a5@", "005e"),  # H
             "24": ("00ea", "00ca"),  # J
             "25": ("00e2", "00c2"),  # K
             "26": ("00fb", "00db"),  # L
@@ -172,9 +172,9 @@ class WindowsLayoutTests(unittest.TestCase):
         required_sections = (
             "SHIFTSTATE",
             "LAYOUT",
-            "DEADKEY 005e",
-            "DEADKEY 0060",
             "DEADKEY 00a4",
+            "DEADKEY 00a5",
+            "DEADKEY 00a6",
             "KEYNAME",
             "KEYNAME_EXT",
             "KEYNAME_DEAD",
@@ -188,7 +188,7 @@ class WindowsLayoutTests(unittest.TestCase):
 
     def test_dead_key_compositions_match_shared_contract(self):
         expected = {
-            "0060": {
+            "00a6": {
                 "0061": "00e0", "0041": "00c0",
                 "0065": "00e8", "0045": "00c8",
                 "0069": "00ec", "0049": "00cc",
@@ -196,7 +196,7 @@ class WindowsLayoutTests(unittest.TestCase):
                 "0075": "00f9", "0055": "00d9",
                 "0020": "0060",
             },
-            "005e": {
+            "00a5": {
                 "0061": "00e2", "0041": "00c2",
                 "0065": "00ea", "0045": "00ca",
                 "0069": "00ee", "0049": "00ce",
@@ -221,7 +221,7 @@ class WindowsLayoutTests(unittest.TestCase):
                 continue
             pairs = {}
             for entry in lines[index + 1:]:
-                if not entry.strip():
+                if not entry.strip() or entry.startswith("KEYNAME"):
                     break
                 fields = entry.split()
                 self.assertEqual(len(fields), 2, entry)
@@ -235,7 +235,7 @@ class WindowsLayoutTests(unittest.TestCase):
         self.assertEqual(codes, sorted(codes, key=lambda value: int(value, 16)))
 
     def test_dead_key_tables_are_present(self):
-        for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 00a4"):
+        for dead_key in ("DEADKEY 00a4", "DEADKEY 00a5", "DEADKEY 00a6"):
             with self.subTest(dead_key=dead_key):
                 self.assertIn(dead_key, KLC)
 
