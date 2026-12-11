@@ -9,7 +9,7 @@ A shared French-oriented keyboard layout for Windows and Linux.
 - The number row keeps the French AZERTY symbol layer, but reverses the usual AZERTY Shift behavior:
   - no modifier: `1 2 3 4 5 6 7 8 9 0`
   - Shift: `& é " ' ( - è _ ç à`
-- AltGr provides secondary characters as documented in `docs/KEYMAP.md`.
+- AltGr provides the characters defined in `docs/KEYMAP.md`.
 - Windows and Linux implementations must produce the same characters from the same physical key positions.
 
 ## Number row
@@ -30,15 +30,15 @@ A shared French-oriented keyboard layout for Windows and Linux.
 ## Repository structure
 
 - `linux/`: XKB symbols and installation notes.
-- `windows/`: Windows implementation notes; native MSKLC source is not yet available.
+- `windows/`: native MSKLC source and Windows instructions.
 - `docs/`: shared keymap reference and acceptance criteria.
 - `tests/`: automated layout-contract tests.
 - `scripts/`: local validation helpers.
 
 ## Status
 
-- Linux XKB source: draft; automated compilation is configured in GitHub Actions.
-- Windows MSKLC source and installer: not yet implemented.
-- AltGr assignments: documented proposal, not yet frozen across platforms.
+- Linux XKB source: draft; automated compilation passes in GitHub Actions.
+- Windows MSKLC source: added; compilation and installation still require validation with MSKLC on Windows.
+- Shared AltGr assignments: approved and used by both source layouts.
 
-Do not treat either platform as release-ready until its native layout, installation, and removal procedures have been tested.
+Neither platform is release-ready until its native layout, installation, and removal procedures have been tested.
