@@ -4,7 +4,7 @@ This document is the platform-independent source of truth.
 
 ## Alphabetic layout
 
-Use standard US QWERTY output by physical key position. The physical **M** key is immediately to the right of **N** on the bottom letter row. The alphabetic mapping is independent of the keycap legends.
+Use standard US QWERTY output by physical key position. The physical **M** key is immediately to the right of **N** on the bottom letter row. Keycap legends do not determine scan codes.
 
 ## Number row
 
@@ -21,16 +21,44 @@ Use standard US QWERTY output by physical key position. The physical **M** key i
 | 9 | 9 | ç |
 | 0 | 0 | à |
 
+## AltGr layer (Linux draft)
+
+Right Alt activates AltGr. Current proposed assignments:
+
+| Physical key | AltGr | Shift+AltGr |
+|---|---|---|
+| A | à | À |
+| E | é | É |
+| C | ç | Ç |
+| U | ù | Ù |
+| I | î | Î |
+| O | œ | Œ |
+| P | § | § |
+| R | ® | ™ |
+| S | ß | § |
+| F | æ | Æ |
+| G | dead grave | grave |
+| H | dead circumflex | ^ |
+| J | ê | Ê |
+| K | â | Â |
+| L | û | Û |
+| Z | « | < |
+| X | » | > |
+| B | dead diaeresis | diaeresis |
+| N | ñ | Ñ |
+
+This is a draft, not a finalized cross-platform standard. Less common assignments (ß, ñ, ®, ™, §, æ, œ and guillemets) remain open to review. Windows must match this table exactly unless the shared specification is deliberately revised first.
+
 ## Modifiers
 
 - Base layer: QWERTY letters and direct digits.
 - Shift: uppercase letters and the number-row symbols above.
-- AltGr: secondary characters. The Linux draft assigns common French characters to mnemonic letter positions; Windows must mirror these assignments.
-- Shift+AltGr: uppercase variants where available.
+- AltGr: secondary characters listed above.
+- Shift+AltGr: uppercase variants or the explicitly listed alternate symbol.
 
 ## Physical keycap changes
 
-For a conventional French AZERTY ISO keyboard, rearrange only the letter keycaps needed to display the QWERTY arrangement, including moving **M** to the key immediately right of **N**. Keycap legends do not determine scan codes; the software layout is selected independently.
+For a conventional French AZERTY ISO keyboard, rearrange the letter keycaps to display QWERTY, including moving **M** to the key immediately right of **N**. The software layout is selected independently.
 
 ## Acceptance criteria
 
