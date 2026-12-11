@@ -11,15 +11,16 @@
 
 From the repository root, run PowerShell:
 
-\`\`\`powershell
+```powershell
 .\windows\build-installer.ps1
-\`\`\`
+```
 
-The script builds x86 and AMD64 keyboard DLLs with MSKLC's \`kbdutool.exe\`,
-then creates \`dist\AZERTY-Hybrid-QWERTY-Setup.exe\`.
+The script uses MSKLC's `kbdutool.exe` to generate the layout C sources for x86
+and AMD64. Visual Studio compiles the architecture-specific DLLs, then Inno
+Setup creates `dist\AZERTY-Hybrid-QWERTY-Setup.exe`.
 
 The installer selects the DLL matching Windows architecture, copies it to the
-Windows system directory, and registers the layout for French (France).
+correct Windows system directory, and registers the layout for French (France).
 Administrator rights are required.
 
 ## Install
@@ -37,7 +38,8 @@ The uninstaller removes the registered layout and its keyboard DLL.
 
 ## Validation boundary
 
-The build script verifies that both architecture-specific DLLs and the final
-installer are produced. CI cannot currently run the proprietary MSKLC compiler
-or execute an installation. Test on clean x86 and x64 Windows systems before
-distribution. Windows on ARM is not supported.
+GitHub Actions validates the layout contract, PowerShell syntax, and the
+source-build script's architecture contract. It does not execute MSKLC,
+Visual Studio compilation, Inno Setup, or a Windows installation. Test on clean
+x86 and x64 Windows systems before distribution. Windows on ARM is not
+supported.
