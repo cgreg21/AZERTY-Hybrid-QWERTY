@@ -25,7 +25,6 @@ Source: "..\build\windows\x64\{#LayoutDll}"; DestDir: "{sys}"; Flags: ignorevers
 [Registry]
 Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Keyboard Layouts\A000040C"; ValueType: string; ValueName: "Layout File"; ValueData: "{#LayoutDll}"; Flags: uninsdeletekey
 Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Keyboard Layouts\A000040C"; ValueType: string; ValueName: "Layout Text"; ValueData: "{#ProductName}"
-Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Keyboard Layouts\A000040C"; ValueType: string; ValueName: "Layout Display Name"; ValueData: "@{sys}\{#LayoutDll},-1000"
 Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Keyboard Layouts\A000040C"; ValueType: string; ValueName: "Layout Id"; ValueData: "00C0"
 
 [UninstallDelete]
