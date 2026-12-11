@@ -242,7 +242,7 @@ class WindowsLayoutTests(unittest.TestCase):
         self.assertIn("& $tool -w -u -x $tempLayout", script)
         self.assertIn("$dll = Join-Path $tempDirectory 'azerty_hybrid.dll'", script)
         self.assertIn("Test-Path -LiteralPath $dll -PathType Leaf", script)
-        self.assertNotIn("Select-Object -First 1", script)
+        self.assertNotIn("$dll = Get-ChildItem", script)
 
 
 if __name__ == "__main__":
