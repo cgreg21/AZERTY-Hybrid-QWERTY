@@ -2,6 +2,8 @@
 
 The native Windows keyboard source is `azerty_hybrid.klc`, designed for Microsoft Keyboard Layout Creator (MSKLC).
 
+Download: [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134). Microsoft lists Windows 10 among supported systems; Windows 11 is not listed, so compatibility there remains unverified.
+
 ## Build with MSKLC
 
 1. Install and launch Microsoft Keyboard Layout Creator 1.4.
@@ -25,7 +27,8 @@ The source is checked by automated Python contract tests on both Ubuntu and Wind
 
 - [ ] Open the source in MSKLC without warnings.
 - [ ] Build the DLL and setup package.
-- [ ] Install on a clean Windows 10/11 test account.
+- [ ] Install on a clean Windows 10 test account.
+- [ ] Separately check Windows 11 compatibility if that platform is a target.
 - [ ] Verify every alphabetic key.
 - [ ] Verify all ten number-row keys with and without Shift.
 - [ ] Verify all AltGr and Shift+AltGr assignments.
