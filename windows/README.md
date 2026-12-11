@@ -35,6 +35,22 @@ The script converts the repository's UTF-8 source to a temporary UTF-16LE file, 
 
 This is an experimental local build step. It has not yet been executed against a real MSKLC installation in CI. It produces only an x86 DLL: it does not create an x64 DLL, MSI, or `setup.exe`. Do not install or distribute the DLL until it has been tested on a disposable Windows environment.
 
+## Build the Windows installer
+
+Install MSKLC 1.4 and Inno Setup 6, then run this from the repository root:
+
+```powershell
+.\windows\build-installer.ps1
+```
+
+This builds x86 and AMD64 DLLs and packages the architecture-specific binary
+into `dist\AZERTY-Hybrid-QWERTY-Setup.exe`. The installer registers the
+layout in the Windows keyboard-layout registry and includes an uninstaller.
+See [INSTALLER.md](INSTALLER.md) for details.
+
+The MSKLC AMD64 command-line build and the resulting installer still require
+native testing on clean Windows systems before distribution.
+
 ## Build with MSKLC
 
 1. Install and launch Microsoft Keyboard Layout Creator 1.4.
