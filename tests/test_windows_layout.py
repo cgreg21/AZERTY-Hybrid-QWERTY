@@ -86,7 +86,7 @@ class WindowsLayoutTests(unittest.TestCase):
                 scan_code = f"{start + offset:02x}"
                 with self.subTest(scan_code=scan_code, letter=letter):
                     row = self.rows[scan_code]
-                    self.assertEqual(row[:4], [letter, "1", letter.lower(), letter])
+                    self.assertEqual(row[:4], [letter, "1", f"{ord(letter.lower()):04x}", f"{ord(letter):04x}"])
 
     def test_bottom_row_places_m_immediately_after_n(self):
         self.assertEqual(self.rows["31"][:3], ["N", "1", "006e"])
