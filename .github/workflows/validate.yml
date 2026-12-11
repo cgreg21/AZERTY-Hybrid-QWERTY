@@ -35,7 +35,7 @@ jobs:
       - name: Parse Windows helper scripts
         shell: pwsh
         run: |
-          foreach ($script in @("$PWD/windows/test-layout.ps1", "$PWD/windows/build-layout.ps1")) {
+          foreach ($script in @("$PWD/windows/test-layout.ps1", "$PWD/windows/build-layout.ps1", "$PWD/windows/build-installer.ps1")) {
             $tokens = $null
             $errors = $null
             [System.Management.Automation.Language.Parser]::ParseFile(
