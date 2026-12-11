@@ -39,7 +39,7 @@ try {
 
     Push-Location $tempDirectory
     try {
-        & $tool -wu $tempLayout
+        & $tool -w -u -x $tempLayout
         if ($LASTEXITCODE -ne 0) {
             throw "kbdutool failed with exit code $LASTEXITCODE"
         }
@@ -48,14 +48,14 @@ try {
         Pop-Location
     }
 
-    $dll = Get-ChildItem -LiteralPath $tempDirectory -Filter '*.dll' -File | Select-Object -First 1
-    if (-not $dll) {
-        throw 'kbdutool completed but did not produce a DLL. No build output will be published.'
+    $dll = Join-Path $tempDirectory 'azerty_hybrid.dll'
+    if (-not (Test-Path -LiteralPath $dll -PathType Leaf)) {
+        throw 'kbdutool completed but did not produce azerty_hybrid.dll. No build output will be published.'
     }
 
     $destination = [IO.Path]::GetFullPath($OutputDirectory)
     New-Item -ItemType Directory -Force -Path $destination | Out-Null
-    Copy-Item -LiteralPath $dll.FullName -Destination (Join-Path $destination 'azerty_hybrid.dll') -Force
+    Copy-Item -LiteralPath $dll -Destination (Join-Path $destination 'azerty_hybrid.dll') -Force
 
     Write-Host "x86 keyboard DLL created: $(Join-Path $destination 'azerty_hybrid.dll')"
     Write-Warning 'This x86 DLL is for local testing only. It is not a complete Windows installer and does not provide x64 support.'
