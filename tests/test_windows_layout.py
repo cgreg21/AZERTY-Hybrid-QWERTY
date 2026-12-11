@@ -92,6 +92,52 @@ class WindowsLayoutTests(unittest.TestCase):
         self.assertEqual(self.rows["31"][:3], ["N", "1", "006e"])
         self.assertEqual(self.rows["32"][:3], ["M", "1", "006d"])
 
+
+    def test_klc_declares_supported_shift_states(self):
+        lines = KLC.splitlines()
+        start = lines.index("SHIFTSTATE") + 1
+        end = lines.index("LAYOUT")
+        states = [
+            line.split()[0]
+            for line in lines[start:end]
+            if line.strip() and not line.lstrip().startswith("//")
+        ]
+        self.assertEqual(states, ["0", "1", "2", "6", "7"])
+
+    def test_layout_rows_match_declared_shift_states(self):
+        in_layout = False
+        scan_codes = set()
+        expected_columns = 3 + 5
+
+        for line in KLC.splitlines():
+            stripped = line.strip()
+            if stripped == "LAYOUT":
+                in_layout = True
+                continue
+            if not in_layout:
+                continue
+            if stripped.startswith("DEADKEY"):
+                break
+            if not stripped or stripped.startswith("//"):
+                continue
+
+            fields = stripped.split()
+            self.assertEqual(len(fields), expected_columns, stripped)
+            self.assertRegex(fields[0], r"^[0-9a-fA-F]{2}$")
+            self.assertIn(fields[2], {"0", "1"})
+            self.assertNotIn(fields[0].lower(), scan_codes)
+            scan_codes.add(fields[0].lower())
+
+            for value in fields[3:]:
+                self.assertRegex(value, r"^(?:-1|[0-9a-fA-F]{4}@?)$")
+
+        self.assertTrue(scan_codes)
+
+    def test_every_dead_key_marker_has_a_composition_table(self):
+        defined = set(re.findall(r"^DEADKEY\\s+([0-9a-fA-F]{4})$", KLC, re.MULTILINE))
+        used = set(re.findall(r"\\b([0-9a-fA-F]{4})@", KLC.split("DEADKEY", 1)[0]))
+        self.assertEqual(used, defined)
+
     def test_dead_key_tables_are_present(self):
         for dead_key in ("DEADKEY 0060", "DEADKEY 005e", "DEADKEY 00a8"):
             with self.subTest(dead_key=dead_key):
