@@ -237,6 +237,14 @@ class WindowsLayoutTests(unittest.TestCase):
                 self.assertIn(dead_key, KLC)
 
 
+    def test_installer_builds_both_architectures_from_generated_sources(self):
+        script = (ROOT / "windows" / "build-installer.ps1").read_text(encoding="utf-8")
+        self.assertIn("& $tool -u -s -w $KbdToolFlag $klc", script)
+        self.assertIn("Build-KeyboardDll 'x86' '-x'", script)
+        self.assertIn("Build-KeyboardDll 'x64' '-m'", script)
+        self.assertIn("vcvarsall.bat", script)
+        self.assertIn("link /nologo /DLL", script)
+
     def test_windows_build_script_targets_the_expected_x86_dll(self):
         script = (ROOT / "windows" / "build-layout.ps1").read_text(encoding="utf-8")
         self.assertIn("& $tool -w -u -x $tempLayout", script)
