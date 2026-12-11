@@ -59,3 +59,24 @@ jobs:
             windows/README.md
           if-no-files-found: error
           retention-days: 14
+
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Microsoft Keyboard Layout Creator
+        shell: pwsh
+        run: choco install keyboard-layout-creator --version=1.4.0.20241119 --yes --no-progress
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+      - name: Build x86/x64 keyboard DLLs and installer
+        shell: pwsh
+        run: .\windows\build-installer.ps1
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: azerty-hybrid-windows-installer
+          path: dist/AZERTY-Hybrid-QWERTY-Setup.exe
+          if-no-files-found: error
+          retention-days: 14
