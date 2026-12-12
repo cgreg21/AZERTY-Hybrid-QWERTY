@@ -243,7 +243,7 @@ class WindowsLayoutTests(unittest.TestCase):
         self.assertEqual(codes, sorted(codes, key=lambda value: int(value, 16)))
 
     def test_dead_key_tables_are_present(self):
-        for dead_key in ("DEADKEY 005e", "DEADKEY 0060", "DEADKEY 00a8"):
+        for dead_key in ("DEADKEY 005e", "DEADKEY 0060", "DEADKEY 00a4"):
             with self.subTest(dead_key=dead_key):
                 self.assertIn(dead_key, KLC)
 
