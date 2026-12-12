@@ -70,7 +70,7 @@ class WindowsLayoutTests(unittest.TestCase):
             "26": ("00fb", "00db"),  # L
             "2c": ("00ab", "003c"),  # Z
             "2d": ("00bb", "003e"),  # X
-            "30": ("00a8@", "00a8"),  # B
+            "30": ("00a4@", "00a4"),  # B
             "31": ("00f1", "00d1"),  # N
         }
         for scan_code, levels in expected.items():
@@ -178,7 +178,7 @@ class WindowsLayoutTests(unittest.TestCase):
             "LAYOUT",
             "DEADKEY 005e",
             "DEADKEY 0060",
-            "DEADKEY 00a8",
+            "DEADKEY 00a4",
             "KEYNAME",
             "KEYNAME_EXT",
             "KEYNAME_DEAD",
@@ -208,13 +208,13 @@ class WindowsLayoutTests(unittest.TestCase):
                 "0075": "00fb", "0055": "00db",
                 "005e": "005e", "0020": "005e",
             },
-            "00a8": {
+            "00a4": {
                 "0061": "00e4", "0041": "00c4",
                 "0065": "00eb", "0045": "00cb",
                 "0069": "00ef", "0049": "00cf",
                 "006f": "00f6", "004f": "00d6",
                 "0075": "00fc", "0055": "00dc",
-                "0079": "00ff", "0059": "0178", "0020": "00a8",
+                "0079": "00ff", "0059": "0178", "0020": "00a4",
             },
         }
         actual = {}
