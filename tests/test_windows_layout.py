@@ -16,7 +16,10 @@ class KeymanLayoutTests(unittest.TestCase):
         for key, base, shifted in expected:
             with self.subTest(key=key):
                 self.assertIn(f"+ [K_{key}] > '{base}'", KEYMAN)
-                self.assertIn(f"+ [SHIFT K_{key}] > '{shifted}'", KEYMAN)
+                if key == "4":
+                    self.assertIn("+ [SHIFT K_4] > \"\'\"", KEYMAN)
+                else:
+                    self.assertIn(f"+ [SHIFT K_{key}] > '{shifted}'", KEYMAN)
 
     def test_altgr_letters(self):
         expected = {"A":("à","À"),"E":("é","É"),"C":("ç","Ç"),"U":("ù","Ù"),"I":("î","Î"),"O":("œ","Œ"),"P":("§","§"),"R":("®","™"),"S":("ß","§"),"F":("æ","Æ"),"J":("ê","Ê"),"K":("â","Â"),"L":("û","Û"),"Z":("«","<"),"X":("»",">"),"N":("ñ","Ñ")}
