@@ -1,7 +1,7 @@
 c AZERTY Hybrid QWERTY - Keyman positional keyboard
 c Shared mapping: docs/KEYMAP.md
 store(&Name) 'AZERTY Hybrid QWERTY'
-store(&Version) '1.0'
+store(&Version) '18.0'
 store(&Copyright) 'Copyright (c) AZERTY Hybrid QWERTY contributors'
 store(&MnemonicLayout) '0'
 store(&Targets) 'windows'
