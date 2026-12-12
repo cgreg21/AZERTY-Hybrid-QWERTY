@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System><FileVersion>7.0</FileVersion></System>
+  <Options><ExecuteProgram/><ReadMeFile>readme.htm</ReadMeFile><LicenseFile/><WelcomeFile>welcome.htm</WelcomeFile><MSIFileName/><MSIOptions/><FollowKeyboardVersion/></Options>
+  <StartMenu><Folder/><Items/></StartMenu>
+  <Info>
+    <Name>AZERTY Hybrid QWERTY</Name>
+    <Copyright>Copyright (c) AZERTY Hybrid QWERTY contributors</Copyright>
+    <Author>AZERTY Hybrid QWERTY contributors</Author>
+    <Version>1.0</Version>
+    <WebSite>https://github.com/cgreg21/AZERTY-Hybrid-QWERTY</WebSite>
+    <Description>French-oriented positional QWERTY keyboard with AZERTY number-row symbols and AltGr accents.</Description>
+  </Info>
+  <Files>
+    <File><Name>..\..\build\azerty_hybrid.kmx</Name><Description>AZERTY Hybrid QWERTY keyboard</Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
+    <File><Name>readme.htm</Name><Description>Keyboard information</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
+    <File><Name>welcome.htm</Name><Description>Keyboard help</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
+  </Files>
+  <Keyboards><Keyboard><ID>azerty_hybrid</ID><Languages><Language ID="fr">French</Language></Languages></Keyboard></Keyboards>
+  <Strings/>
+</Package>

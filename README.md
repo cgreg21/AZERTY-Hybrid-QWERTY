@@ -1,44 +1,20 @@
 # AZERTY Hybrid QWERTY
 
-A shared French-oriented keyboard layout for Windows and Linux.
+A shared French-oriented keyboard layout for Linux XKB and Windows through Keyman.
 
 ## Layout contract
 
-- Alphabetic keys follow the **US QWERTY** arrangement.
-- The physical **M** key is in the QWERTY position immediately to the right of **N**.
-- The number row keeps the French AZERTY symbol layer, but reverses the usual AZERTY Shift behavior:
-  - no modifier: `1 2 3 4 5 6 7 8 9 0`
-  - Shift: `& é " ' ( - è _ ç à`
-- AltGr provides the characters defined in `docs/KEYMAP.md`.
-- Windows and Linux implementations must produce the same characters from the same physical key positions.
+- Alphabetic keys follow US QWERTY by physical position.
+- M is immediately to the right of N.
+- Number row: 1 2 3 4 5 6 7 8 9 0.
+- Shift number row: & é " ' ( - è _ ç à.
+- AltGr and Shift+AltGr use docs/KEYMAP.md.
 
-## Number row
+## Platforms
 
-| Physical key | No modifier | Shift |
-|---|---:|---:|
-| 1 | 1 | & |
-| 2 | 2 | é |
-| 3 | 3 | " |
-| 4 | 4 | ' |
-| 5 | 5 | ( |
-| 6 | 6 | - |
-| 7 | 7 | è |
-| 8 | 8 | _ |
-| 9 | 9 | ç |
-| 0 | 0 | à |
+- Linux: XKB symbols in linux/.
+- Windows 10/11: Keyman keyboard package in windows/keyman/.
 
-## Repository structure
+Windows requires Keyman for Windows. The KMP package is not a standalone native Windows keyboard DLL.
 
-- `linux/`: XKB symbols and installation notes.
-- `windows/`: native MSKLC source and Windows instructions.
-- `docs/`: shared keymap reference and acceptance criteria.
-- `tests/`: automated layout-contract tests.
-- `scripts/`: local validation helpers.
-
-## Status
-
-- Linux XKB source: draft; automated compilation passes in GitHub Actions.
-- Windows MSKLC source: added; compilation and installation still require validation with MSKLC on Windows.
-- Shared AltGr assignments: approved and used by both source layouts.
-
-Neither platform is release-ready until its native layout, installation, and removal procedures have been tested.
+GitHub Actions compiles the Keyman source into a KMx keyboard and KMP package and publishes them as an artifact. See windows/README.md.
