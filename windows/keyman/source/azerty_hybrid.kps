@@ -12,7 +12,7 @@
     <Description>French-oriented positional QWERTY keyboard with AZERTY number-row symbols and AltGr accents.</Description>
   </Info>
   <Files>
-    <File><Name>..\..\build\azerty_hybrid.kmx</Name><Description>AZERTY Hybrid QWERTY keyboard</Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
+    <File><Name>..\build\azerty_hybrid.kmx</Name><Description>AZERTY Hybrid QWERTY keyboard</Description><CopyLocation>0</CopyLocation><FileType>.kmx</FileType></File>
     <File><Name>readme.htm</Name><Description>Keyboard information</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
     <File><Name>welcome.htm</Name><Description>Keyboard help</Description><CopyLocation>0</CopyLocation><FileType>.htm</FileType></File>
   </Files>
